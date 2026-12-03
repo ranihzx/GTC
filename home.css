@@ -5,17 +5,16 @@ body {
   line-height: 1.5;
 }
 
-.banner {
+#banner {
   position: relative;
   margin: 0 auto;
   width: 100%;
-  height: auto;
+  height: 100vh;
   overflow: hidden;
 }
 
 .carrossel {
   width: 400%;
-  height: auto;
   display: flex;
 }
 
@@ -31,9 +30,10 @@ body {
 
 .imagem img {
   width: 100%;
+  filter: brightness(50%);
 }
 
-.navigation-manual {
+.navigationManual {
   position: absolute;
   width: 100%;
   bottom: 50px;
@@ -41,7 +41,7 @@ body {
   justify-content: center;
 }
 
-.manual-btn {
+.manualBtn {
   border: 2px solid white;
   padding: 15px;
   border-radius: 25px;
@@ -49,31 +49,31 @@ body {
   transition: 0.5s;
 }
 
-.manual-btn:not(:last-child) {
+.manualBtn:not(:last-child) {
   margin-right: 40px;
 }
 
-.manual-btn:hover {
+.manualBtn:hover {
   background-color: white;
 }
 
-#radio1:checked ~ .first {
+#radio1:checked{
   margin-left: 0;
 }
 
-#radio2:checked ~ .first {
+#radio2:checked{
   margin-left: -25%;
 }
 
-#radio3:checked ~ .first {
+#radio3:checked{
   margin-left: -50%;
 }
 
-#radio4:checked ~ .first {
+#radio4:checked{
   margin-left: -75%;
 }
 
-.navigation-auto div {
+.navigationAuto div {
   border: 2px solid white;
   padding: 15px;
   border-radius: 25px;
@@ -81,7 +81,7 @@ body {
   transition: 0.5s;
 }
 
-.navigation-auto{
+.navigationAuto{
   position: absolute;
   width: 100%;
   bottom: 50px;
@@ -89,60 +89,59 @@ body {
   justify-content: center;
 }
 
-.navigation-auto div:not(:last-child) {
+.navigationAuto div:not(:last-child) {
   margin-right: 40px;
 }
 
-#radio1:checked ~ .navigation-auto .auto-btn1 {
+#radio1:checked ~ .navigationAuto .autoBtn1 {
   background-color: white;
 }
 
-#radio2:checked ~ .navigation-auto .auto-btn2 {
+#radio2:checked ~ .navigationAuto .autoBtn2 {
   background-color: white;
 }
 
-#radio3:checked ~ .navigation-auto .auto-btn3 {
+#radio3:checked ~ .navigationAuto .autoBtn3 {
   background-color: white;
 }
 
-#radio4:checked ~ .navigation-auto .auto-btn4 {
+#radio4:checked ~ .navigationAuto .autoBtn4 {
   background-color: white;
 }
 
-.o-que-é-o-gtc {
-  margin-top: -10px;
+#oQueEOGtc {
   display: flex;
-  padding: 65px;
+  padding: 50px;
   background-color: #10222E;
   color: white;
 }
 
-.o-que-é-o-gtc-texto {
+.oQueEOGtcTexto {
   margin-right: 50px;
 }
 
-.o-que-é-o-gtc-texto p {
+.oQueEOGtcTexto p {
   font-size: 1rem;
 }
 
-.o-que-é-o-gtc-título {
+.oQueEOGtcTitulo {
   font-size: 2.5rem;
   margin: -10px 0px 0px;
 }
 
-.foto-elenco {
+.fotoElenco {
   cursor: pointer;
   display: flex;
   align-items: center;
 }
 
-.foto-elenco img {
+.fotoElenco img {
   width: 620px;
   height: auto;
   box-shadow: 0px 0px 15px #000;
 }
 
-.botão-contribua {
+.botaoContribua {
   font-size: 1.5rem;
   font-family: 'Be Vietnam Pro', sans-serif;
   padding: 7px 45px;
@@ -157,43 +156,43 @@ body {
   margin: auto;
 }
 
-.botão-contribua:hover {
+.botaoContribua:hover {
   transform: scale(1.05);
   box-shadow: 0 0px 25px rgb(0, 0, 0);
 }
 
-.botão-contribua:active {
+.botaoContribua:active {
   transform: scale(0.95);
   box-shadow: 0 0px 25px rgba(0, 0, 0);
 }
 
-.conheça-nossa-arte {
+#conhecaNossaArte {
   background-color: white;
   color: #10222E;
   padding: 50px 0px;
 }
 
-.título-seção {
+.tituloSecao {
   border: 0px;
   font-size: 2.5rem;
   margin-top: -20px;
   padding-left: 50px;
 }
 
-.conheça-nossa-arte-miniaturas {
+.conhecaNossaArteMiniaturas {
   display: flex;
   justify-content: center;
   width: 100%;
   overflow: hidden;
 }
 
-.conheça-nossa-arte-miniaturas img {
+.conhecaNossaArteMiniaturas img {
   width: 330px;
   height: auto;
   padding: 0px 10px;
 }
 
-.roteiros {
+#roteiros {
   background-color: #10222E;
   color: white;
   display: flex;
@@ -209,79 +208,79 @@ body {
   background-color: #577099;
 }
 
-.roteiros h2 {
+#roteiros h2 {
   font-size: 2.5rem;
   padding-left: 50px;
   margin-bottom: 15px;
 }
 
-.roteiros p {
+#roteiros p {
   margin: 0px 50px;
 }
 
 @media screen and (max-width: 1150px) {
-  .navigation-manual {
+  .navigationManual {
     bottom: 40px;
   }
 
-  .manual-btn {
+  .manualBtn {
     padding: 25px;
     border-radius: 50px;
   }
 
-  .manual-btn:not(:last-child) {
+  .manualBtn:not(:last-child) {
     margin-right: 25px;
   }
 
-  .navigation-auto div {
+  .navigationAuto div {
     padding: 25px;
     border-radius: 50px;
   }
 
-  .navigation-auto { 
+  .navigationAuto { 
     bottom: 40px;
   }
 
-  .navigation-auto div:not(:last-child) {
+  .navigationAuto div:not(:last-child) {
     margin-right: 25px;
   }
   
-  .o-que-é-o-gtc {
+  #oQueEOGtc {
     flex-direction: column;
     display: flex;
     align-items: center;
   }
 
-  .o-que-é-o-gtc-título {
+  .oQueEOGtcTitulo {
     font-size: 4rem;
   }
 
-  .o-que-é-o-gtc-texto {
+  .oQueEOGtcTexto {
     margin: 0px;
   }
 
-  .o-que-é-o-gtc-texto p {
+  .oQueEOGtcTexto p {
     font-size: 18px;
   }
 
-  .botão-contribua {
+  .botaoContribua {
     font-size: 2.5rem;
     margin: 50px auto 25px;
   }
 
-  .foto-elenco {
+  .fotoElenco {
     padding: 30px;
   }
 
-  .foto-elenco img {
+  .fotoElenco img {
     width: 100%;
   }
 
-  .título-seção {
+  .tituloSecao {
     font-size: 4rem;
   }
 
-  .conheça-nossa-arte-miniaturas img {
+  .conhecaNossaArteMiniaturas img {
     width: 10000px;
     height: auto;
   }
@@ -294,19 +293,19 @@ body {
     width: 100%;
   }
 
-  .roteiros {
+  #roteiros {
     flex-direction: column;
   }
 
-  .roteiros h2 {
+  #roteiros h2 {
     font-size: 4rem;
   }
 
-  .roteiros-texto {
+  #roteirosTexto {
     font-size: 16px;
   }
 
-  .último {
+  .ultimo {
     padding-bottom: 50px;
   }
 }

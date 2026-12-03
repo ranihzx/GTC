@@ -6,9 +6,9 @@ let posicaoAtual = 0;
 const miniaturas = carrossel.children;
 const totalMiniaturas = miniaturas.length;
 
-for (let i = 0; i < totalMiniaturas + 3; i++) {
+for (let i = 0; i < totalMiniaturas + 5; i++) {
     carrossel.appendChild(miniaturas[i].cloneNode(true));
-}
+} 
 
 function moverPara(direcao) {
     const larguraItem = miniaturas[0].offsetWidth + 20;

@@ -7,7 +7,7 @@ body {
 
 .tela {
     display: flex;
-}
+} 
 
 .retangulo {
     width: 50%;
@@ -64,11 +64,8 @@ body {
     width: 50%;
 }
 
-.tituloPecas {
-    text-align: right;
-}
-
 .tituloPecas{
+    text-align: right;
     margin: 30px 50px 0 0;
     padding: 0;
 }
@@ -87,11 +84,32 @@ body {
     width: 88%;
     justify-content: center;
     position: relative;
-    padding-bottom: 20px;
 }
 
 .innerCarrossel {
     display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.descricaoPeca {
+    text-decoration: none;
+}
+
+.tipo {
+    color: #9A0606;
+    font-size: 12px;
+    font-weight: 1000;
+    margin-bottom: 5px;
+    padding-left: 20px;
+}
+
+.titulo {
+    margin: 0px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #10222E;
+    padding-left: 20px;
 }
 
 .areaCarrosselMiniaturas img {
@@ -120,15 +138,15 @@ body {
 
 .slider {
     position: absolute;
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     border-radius: 50px;
     background-color: white;
     border: none;
     box-shadow: 0 0px 15px rgba(0, 0, 0, 0.4);
     right: 30px;
     cursor: pointer;
-    bottom: 37%;
+    bottom: 50%;
     transition: transform 0.2s ease, box-shadow 0.5s ease;
 }
 
@@ -137,14 +155,14 @@ body {
 }
 
 .slider:active {
-    transform: scale(0.95);
+    transform: scale(0.9);
 }
 
 .seta {
     position: absolute;
-    top: -16px;
-    left: 15px;
-    font-size: 28px;
+    top: -15px;
+    left: 13px;
+    font-size: 25px;
     color: #10222E;
 }
 
@@ -154,6 +172,20 @@ body {
     z-index: 2;
 }
 
-.contato {
-    margin-top: -20px;
+.icons {
+    display: flex;
+    justify-content: right;
+    margin-right: 50px;
+    gap: 15px;
+}
+
+.icon {
+    width: 50px;
+    float: right;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.icon:active {
+    transform: scale(0.9);
 }
