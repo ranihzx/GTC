@@ -1,124 +1,98 @@
-body {
-    margin: 0;
-    font-family: 'Be Vietnam Pro', sans-serif;
-    color: #10222E;
-    line-height: 1.5;
-}
-
 .tela {
     display: flex;
-} 
+}
+
+/* ---------- Painel azul (esquerda) ---------- */
 
 .retangulo {
     width: 50%;
+    min-height: 100vh;
+    padding: 60px 40px 60px 82px;
     background-color: #577099;
-    border-radius: 65px;
-    margin: 0 0 0 -20%;
-    width: 70%;
-    height: 100vh;
-    box-shadow: 0 0px 30px rgba(0, 0, 0, 0.5);
+    border-radius: 0 65px 65px 0;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    color: white;
 }
 
 .retangulo h1 {
     font-size: 3rem;
-    color: white;
-    margin: 0 0 0 370px;
-    padding-top: 60px;
+    margin: 0;
 }
 
 .retangulo p {
     font-size: 1.1rem;
-    width: 640px;
-    color: white;
-    margin-left: 370px;
+    max-width: 640px;
 }
 
 .botaoPaginaInicial {
-    margin-left: 370px;
-    color: #10222E;
-    font-family: 'Be Vietnam Pro', sans-serif;
-    border: 2px;
-    font-size: 1.2rem;
-    padding: 8px 0;
-    border-radius: 12px;
-    box-shadow: 0 0 10px rgb(0, 0, 0, 0.2);   
-    cursor: pointer;
+    display: inline-block;
     margin-top: 15px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 8px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #10222E;
+    text-decoration: none;
+    background-color: #EFEFEF;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
 }
 
 .botaoPaginaInicial:active {
     transform: scale(0.95);
 }
 
-.botaoPaginaInicial b {
-    padding: 8px 30px;
-    color: #10222E;
-}
-
-.botaoPaginaInicial a {
-    text-decoration: none;
-}
+/* ---------- Peças (direita) ---------- */
 
 .pecas {
     width: 50%;
 }
 
-.tituloPecas{
+.tituloPecas {
+    font-size: 2rem;
     text-align: right;
     margin: 30px 50px 0 0;
     padding: 0;
 }
 
+.contato {
+    margin-top: -20px;
+}
+
+/* ---------- Carrossel ---------- */
+
 .areaCarrossel {
-    display: flex;
-    overflow: hidden;
-    justify-content: center;
     position: relative;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
     margin-bottom: 20px;
 }
 
 .areaCarrosselMiniaturas {
-    display: flex;
-    overflow: hidden;
-    width: 88%;
-    justify-content: center;
     position: relative;
+    width: 88%;
+    overflow: hidden;
+    padding: 25px 0 40px;
 }
 
 .innerCarrossel {
     display: flex;
     gap: 20px;
-    justify-content: center;
+    width: max-content;
 }
 
-.descricaoPeca {
-    text-decoration: none;
-}
-
-.tipo {
-    color: #9A0606;
-    font-size: 12px;
-    font-weight: 1000;
-    margin-bottom: 5px;
-    padding-left: 20px;
-}
-
-.titulo {
-    margin: 0px;
-    font-size: 18px;
-    font-weight: 600;
-    color: #10222E;
-    padding-left: 20px;
+.innerCarrossel a {
+    flex-shrink: 0;
 }
 
 .areaCarrosselMiniaturas img {
-    width: 250px;
-    border-radius: 20px;
-    margin: 25px 0 0 20px;
     display: block;
-    cursor: pointer;
-    box-shadow: 0 0 15px rgb(0, 0, 0, 0.2);
+    width: 250px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
 }
 
 .degrade {
@@ -133,59 +107,96 @@ body {
 
 .degrade:not(:last-child) {
     left: 0;
+    right: auto;
     background: linear-gradient(to right, white 0%, transparent 100%);
 }
 
 .slider {
     position: absolute;
-    width: 50px;
-    height: 50px;
-    border-radius: 50px;
-    background-color: white;
-    border: none;
-    box-shadow: 0 0px 15px rgba(0, 0, 0, 0.4);
+    top: calc(50% - 38px);
     right: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    font-size: 28px;
+    color: #10222E;
     cursor: pointer;
-    bottom: 50%;
-    transition: transform 0.2s ease, box-shadow 0.5s ease;
+    transition: transform 0.2s ease;
 }
 
-.slider:not(:last-child) {
+.slider.esquerda {
     left: 30px;
+    right: auto;
 }
 
 .slider:active {
-    transform: scale(0.9);
+    transform: scale(0.95);
 }
 
-.seta {
-    position: absolute;
-    top: -15px;
-    left: 13px;
-    font-size: 25px;
-    color: #10222E;
-}
+/* ---------- Tablet e celular: um bloco embaixo do outro ---------- */
 
-.imagemCentral {
-    transform: scale(1.2);
-    transition: transform 0.3s ease;
-    z-index: 2;
-}
+@media screen and (max-width: 900px) {
+    .tela {
+        flex-direction: column;
+    }
 
-.icons {
-    display: flex;
-    justify-content: right;
-    margin-right: 50px;
-    gap: 15px;
-}
+    .retangulo, .pecas {
+        width: 100%;
+    }
 
-.icon {
-    width: 50px;
-    float: right;
-    cursor: pointer;
-    transition: transform 0.15s ease;
-}
+    .retangulo {
+        min-height: auto;
+        padding: 40px 24px 45px;
+        border-radius: 0 0 40px 40px;
+    }
 
-.icon:active {
-    transform: scale(0.9);
+    .retangulo h1 {
+        font-size: 2.4rem;
+    }
+
+    .retangulo p {
+        font-size: 1.05rem;
+    }
+
+    .tituloPecas {
+        font-size: 1.6rem;
+        text-align: center;
+        margin: 35px 20px 0;
+    }
+
+    .contato {
+        margin-top: 0;
+        padding-bottom: 40px;
+    }
+
+    .areaCarrosselMiniaturas {
+        width: 100%;
+    }
+
+    .areaCarrosselMiniaturas img {
+        width: 220px;
+    }
+
+    .degrade {
+        width: 50px;
+    }
+
+    .slider {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+        top: calc(50% - 32px);
+        right: 10px;
+    }
+
+    .slider.esquerda {
+        left: 10px;
+    }
 }

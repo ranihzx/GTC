@@ -1,0 +1,221 @@
+body {
+    overflow-x: hidden;
+}
+
+/* ---------- Logos de fundo ---------- */
+
+.fundo {
+    position: absolute;
+    z-index: -1;
+    width: 100%;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.logo {
+    flex-shrink: 0;
+    max-width: none;
+    opacity: 10%;
+    width: 64.5vw;
+    margin-top: 25px;
+}
+
+#um {
+    margin-left: -30.5vw;
+}
+
+#dois {
+    margin-left: 42.2vw;
+}
+
+/* ---------- Título ---------- */
+
+.escrita {
+    padding-top: 30px;
+    text-align: center;
+}
+
+.saudacao {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.escrita h1 {
+    font-size: 5rem;
+    margin: -1px 0 54px;
+}
+
+/* ---------- Cartões Professor / Aluno ---------- */
+
+.icons {
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.professor, .aluno {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.clicavel {
+    display: block;
+    position: relative;
+    width: 340px;
+    height: 340px;
+    margin-top: -180px;
+    color: #10222E;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.clicavel:active {
+    transform: scale(0.95);
+}
+
+.clicavel:focus-visible {
+    outline: 3px solid #577099;
+    outline-offset: 8px;
+    border-radius: 20px;
+}
+
+.retangulo {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    width: 340px;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.personagem {
+    position: relative;
+    z-index: 1;
+    margin-top: 15px;
+    width: auto;
+    height: 300px;
+    transition: transform 0.4s ease;
+}
+
+.icons h2 {
+    font-size: 2rem;
+    margin: 35px 0 0;
+}
+
+.icons h2, .icons p {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.4s ease;
+}
+
+.citacao {
+    margin: 8px 0 0;
+}
+
+.autor {
+    margin: 5px;
+}
+
+/* Animações de passar o mouse: só em aparelhos com mouse,
+   para não disparar ao tocar na tela do celular */
+@media (hover: hover) {
+    .clicavel:hover .personagem {
+        transform: scale(1.05);
+    }
+
+    .clicavel:hover .retangulo {
+        transform: scale(1.05) rotate(45deg);
+    }
+
+    .clicavel:hover h2, .clicavel:hover p {
+        transform: translateY(50px);
+    }
+}
+
+/* ---------- Telas médias: cartões abaixo do "Eu sou" ---------- */
+
+@media screen and (max-width: 1100px) {
+    .icons {
+        justify-content: center;
+        align-items: flex-start;
+        gap: 80px;
+        padding-bottom: 80px;
+    }
+
+    .professor, .aluno {
+        width: auto;
+        margin-top: 0;
+    }
+
+    .clicavel {
+        height: auto;
+        margin-top: 0;
+    }
+}
+
+/* ---------- Celular: cartões um embaixo do outro ---------- */
+
+@media screen and (max-width: 760px) {
+    .fundo {
+        flex-direction: column;
+    }
+
+    .logo {
+        width: 170vw;
+    }
+
+    #um {
+        margin-left: -95vw;
+    }
+
+    #dois {
+        margin-left: -15vw;
+        margin-top: 20vh;
+    }
+
+    .escrita {
+        padding: 30px 20px 0;
+    }
+
+    .saudacao {
+        font-size: 1.4rem;
+        margin: 10px 0;
+    }
+
+    .escrita h1 {
+        font-size: 4rem;
+        margin-bottom: 30px;
+    }
+
+    .icons {
+        flex-direction: column;
+        align-items: center;
+        gap: 60px;
+        padding: 0 20px 60px;
+    }
+
+    .clicavel {
+        width: min(320px, 100%);
+    }
+
+    .retangulo {
+        width: 260px;
+        left: calc(50% - 130px);
+    }
+
+    .personagem {
+        height: 230px;
+        margin-top: 12px;
+    }
+
+    .icons h2 {
+        font-size: 1.8rem;
+        margin-top: 25px;
+    }
+}

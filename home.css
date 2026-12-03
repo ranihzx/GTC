@@ -1,20 +1,14 @@
-body {
-  margin: 0;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  color: #10222E;
-  line-height: 1.5;
-}
-
-#banner {
+.banner {
   position: relative;
   margin: 0 auto;
   width: 100%;
-  height: 100vh;
+  height: auto;
   overflow: hidden;
 }
 
 .carrossel {
   width: 400%;
+  height: auto;
   display: flex;
 }
 
@@ -29,11 +23,11 @@ body {
 }
 
 .imagem img {
+  display: block;
   width: 100%;
-  filter: brightness(50%);
 }
 
-.navigationManual {
+.navigation-manual {
   position: absolute;
   width: 100%;
   bottom: 50px;
@@ -41,7 +35,7 @@ body {
   justify-content: center;
 }
 
-.manualBtn {
+.manual-btn {
   border: 2px solid white;
   padding: 15px;
   border-radius: 25px;
@@ -49,31 +43,31 @@ body {
   transition: 0.5s;
 }
 
-.manualBtn:not(:last-child) {
+.manual-btn:not(:last-child) {
   margin-right: 40px;
 }
 
-.manualBtn:hover {
+.manual-btn:hover {
   background-color: white;
 }
 
-#radio1:checked{
+#radio1:checked ~ .first {
   margin-left: 0;
 }
 
-#radio2:checked{
+#radio2:checked ~ .first {
   margin-left: -25%;
 }
 
-#radio3:checked{
+#radio3:checked ~ .first {
   margin-left: -50%;
 }
 
-#radio4:checked{
+#radio4:checked ~ .first {
   margin-left: -75%;
 }
 
-.navigationAuto div {
+.navigation-auto div {
   border: 2px solid white;
   padding: 15px;
   border-radius: 25px;
@@ -81,7 +75,7 @@ body {
   transition: 0.5s;
 }
 
-.navigationAuto{
+.navigation-auto{
   position: absolute;
   width: 100%;
   bottom: 50px;
@@ -89,59 +83,60 @@ body {
   justify-content: center;
 }
 
-.navigationAuto div:not(:last-child) {
+.navigation-auto div:not(:last-child) {
   margin-right: 40px;
 }
 
-#radio1:checked ~ .navigationAuto .autoBtn1 {
+#radio1:checked ~ .navigation-auto .auto-btn1 {
   background-color: white;
 }
 
-#radio2:checked ~ .navigationAuto .autoBtn2 {
+#radio2:checked ~ .navigation-auto .auto-btn2 {
   background-color: white;
 }
 
-#radio3:checked ~ .navigationAuto .autoBtn3 {
+#radio3:checked ~ .navigation-auto .auto-btn3 {
   background-color: white;
 }
 
-#radio4:checked ~ .navigationAuto .autoBtn4 {
+#radio4:checked ~ .navigation-auto .auto-btn4 {
   background-color: white;
 }
 
-#oQueEOGtc {
+.o-que-é-o-gtc {
+  margin-top: -10px;
   display: flex;
-  padding: 50px;
+  padding: 65px;
   background-color: #10222E;
   color: white;
 }
 
-.oQueEOGtcTexto {
+.o-que-é-o-gtc-texto {
   margin-right: 50px;
 }
 
-.oQueEOGtcTexto p {
+.o-que-é-o-gtc-texto p {
   font-size: 1rem;
 }
 
-.oQueEOGtcTitulo {
+.o-que-é-o-gtc-título {
   font-size: 2.5rem;
   margin: -10px 0px 0px;
 }
 
-.fotoElenco {
-  cursor: pointer;
+.foto-elenco {
   display: flex;
   align-items: center;
 }
 
-.fotoElenco img {
+.foto-elenco img {
   width: 620px;
+  max-width: 45vw;
   height: auto;
   box-shadow: 0px 0px 15px #000;
 }
 
-.botaoContribua {
+.botão-contribua {
   font-size: 1.5rem;
   font-family: 'Be Vietnam Pro', sans-serif;
   padding: 7px 45px;
@@ -156,43 +151,60 @@ body {
   margin: auto;
 }
 
-.botaoContribua:hover {
+.botão-contribua:hover {
   transform: scale(1.05);
   box-shadow: 0 0px 25px rgb(0, 0, 0);
 }
 
-.botaoContribua:active {
+.botão-contribua:active {
   transform: scale(0.95);
   box-shadow: 0 0px 25px rgba(0, 0, 0);
 }
 
-#conhecaNossaArte {
+.conheça-nossa-arte {
   background-color: white;
   color: #10222E;
   padding: 50px 0px;
 }
 
-.tituloSecao {
+.título-seção {
   border: 0px;
   font-size: 2.5rem;
   margin-top: -20px;
   padding-left: 50px;
 }
 
-.conhecaNossaArteMiniaturas {
+.conheça-nossa-arte-miniaturas {
   display: flex;
-  justify-content: center;
+  gap: 20px;
   width: 100%;
-  overflow: hidden;
+  padding: 0 50px 15px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 50px;
 }
 
-.conhecaNossaArteMiniaturas img {
-  width: 330px;
-  height: auto;
-  padding: 0px 10px;
+.conheça-nossa-arte-miniaturas a {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  transition: transform 0.2s ease;
 }
 
-#roteiros {
+.conheça-nossa-arte-miniaturas img {
+  display: block;
+  width: 310px;
+  aspect-ratio: 412 / 553;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+@media (hover: hover) {
+  .conheça-nossa-arte-miniaturas a:hover {
+    transform: scale(1.03);
+  }
+}
+
+.roteiros {
   background-color: #10222E;
   color: white;
   display: flex;
@@ -208,104 +220,98 @@ body {
   background-color: #577099;
 }
 
-#roteiros h2 {
+.roteiros h2 {
   font-size: 2.5rem;
   padding-left: 50px;
   margin-bottom: 15px;
 }
 
-#roteiros p {
+.roteiros p {
   margin: 0px 50px;
 }
 
 @media screen and (max-width: 1150px) {
-  .navigationManual {
-    bottom: 40px;
-  }
-
-  .manualBtn {
-    padding: 25px;
-    border-radius: 50px;
-  }
-
-  .manualBtn:not(:last-child) {
-    margin-right: 25px;
-  }
-
-  .navigationAuto div {
-    padding: 25px;
-    border-radius: 50px;
-  }
-
-  .navigationAuto { 
-    bottom: 40px;
-  }
-
-  .navigationAuto div:not(:last-child) {
-    margin-right: 25px;
-  }
-  
-  #oQueEOGtc {
+  .o-que-é-o-gtc {
     flex-direction: column;
-    display: flex;
     align-items: center;
+    padding: 50px 40px;
   }
 
-  .oQueEOGtcTitulo {
-    font-size: 4rem;
+  .o-que-é-o-gtc-texto {
+    margin: 0;
   }
 
-  .oQueEOGtcTexto {
-    margin: 0px;
+  .o-que-é-o-gtc-texto p {
+    font-size: 1.05rem;
   }
 
-  .oQueEOGtcTexto p {
-    font-size: 18px;
+  .botão-contribua {
+    margin: 35px auto 10px;
   }
 
-  .botaoContribua {
-    font-size: 2.5rem;
-    margin: 50px auto 25px;
+  .foto-elenco {
+    padding-top: 30px;
   }
 
-  .fotoElenco {
-    padding: 30px;
+  .foto-elenco img {
+    width: 100%;
+    max-width: 700px;
   }
 
-  .fotoElenco img {
+  .metade1, .metade2 {
     width: 100%;
   }
 
-  .tituloSecao {
-    font-size: 4rem;
-  }
-
-  .conhecaNossaArteMiniaturas img {
-    width: 10000px;
-    height: auto;
-  }
-  
-  .metade1 {
-    width: 100%;
-  }
-
-  .metade2 {
-    width: 100%;
-  }
-
-  #roteiros {
+  .roteiros {
     flex-direction: column;
   }
 
-  #roteiros h2 {
-    font-size: 4rem;
-  }
-
-  #roteirosTexto {
-    font-size: 16px;
-  }
-
-  .ultimo {
+  .último {
     padding-bottom: 50px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  /* bolinhas do carrossel menores para caber no banner do celular */
+  .navigation-manual, .navigation-auto {
+    bottom: 12px;
+  }
+
+  .manual-btn, .navigation-auto div {
+    padding: 6px;
+    border-width: 2px;
+  }
+
+  .manual-btn:not(:last-child), .navigation-auto div:not(:last-child) {
+    margin-right: 14px;
+  }
+
+  .o-que-é-o-gtc {
+    padding: 40px 20px;
+  }
+
+  .o-que-é-o-gtc-título, .título-seção, .roteiros h2 {
+    font-size: 2rem;
+  }
+
+  .título-seção {
+    padding-left: 20px;
+  }
+
+  .conheça-nossa-arte-miniaturas {
+    padding: 0 20px 15px;
+    scroll-padding: 0 20px;
+  }
+
+  .conheça-nossa-arte-miniaturas img {
+    width: 62vw;
+  }
+
+  .roteiros h2 {
+    padding-left: 20px;
+  }
+
+  .roteiros p {
+    margin: 0 20px;
   }
 }

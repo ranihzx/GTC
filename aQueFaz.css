@@ -1,265 +1,107 @@
-:root {
-    --corPrincipal: #002574;
+body {
+    color: white;
+    background-color: #0F0D0E;
 }
 
-body {
-    margin: 0;
-    font-family: 'Be Vietnam Pro', sans-serif;
-    color: var(--corPrincipal);
-    line-height: 1.5;
-}
+/* ---------- Banner com a foto da peça ---------- */
 
 .banner {
-    height: 100vh;
     position: relative;
-    color: white;
-}
-
-.bannerImg {
-    height: 120vh;
-    background-image: url('Imagens/AQueFaz/Banner.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    position: relative;
-    z-index: -1;
-}
-
-.tipo {
-    position: absolute;
-    color: #9A0606;
-    font-size: 20px;
-    bottom: 68%;
-    left: 5%;
-    font-weight: 1000;
-}
-
-.nome {
-    position: absolute;
-    font-size: 75px;
-    font-family: 'Times New Roman', serif;
-    top: 20%;
-    left: 5%;
-}
-
-.tituloSecao {
-    margin: 40px 50px 30px;
-}
-
-.texto {
-    margin: 10px 50px 50px;
-}
-
-.sinopse {
-    display: flex;
-    background-color: var(--corPrincipal);
-    position: relative;
-    border-radius: 50px;
-    margin: 0;
-    box-shadow: 0px -10px 50px 0px rgb(0, 0, 0);
+    height: min(100vh, 66vw);
+    min-height: 420px;
     overflow: hidden;
-    color: white;
 }
 
-.metadeTexto {
-    flex: 1;
-}
-
-.secaoImg {
-    width: 400px;
-    height: 267px;
-    margin: 50px 50px 50px 0px;
-    box-shadow: 0px 0px 10px 0px rgb(0, 0, 0, 0.5);
-    border-radius: 25px;
-}
-
-.apresentacoesImg {
-    height: 100vh;
-    background-image: url('Imagens/AQueFaz/2.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    position: relative;
-    margin-top: -50px;
-    z-index: -1;
-}
-
-.apresentacoesTxt {
-    width: 500px;
+.banner img {
     position: absolute;
-    color: white;
-    margin-top: -620px;
-    left: 50px;
-}
-
-.apresentacoesMapa {
-    position: absolute;
-    margin-top: -560px;
-    width: 380px;
-    height: auto;
-    right: 100px;
-}
-
-.textoLi {
-    margin: 0px 0px 50px 50px;
-}
-
-.roteiro {
-    display: flex;
-    background-color: var(--corPrincipal);
-    position: relative;
-    border-radius: 50px;
-    margin-top: -50px;
-    box-shadow: 0px 0px 25px 0px rgb(0, 0, 0, 0.5);
-    overflow: hidden;
-    color: white;
-}
-
-.roteiroButton {
-  font-size: 1.2rem;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  padding: 7px 35px;
-  color: #10222E;
-  font-weight: bold;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  box-shadow: 0px 0px 25px 0px rgb(0, 0, 0, 0.5);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  display: block;
-  margin: auto;
-}
-
-.verRoteiro:hover {
-  transform: scale(1.02);
-  box-shadow: 0 0px 25px rgb(0, 0, 0, 0.8);
-}
-
-.verRoteiro:active {
-  transform: scale(0.98);
-  box-shadow: 0 0px 25px rgb(0, 0, 0, 0.8);
-}
-
-.elenco {
-    overflow: hidden;
-    padding-bottom: 50px;
-    position: relative;
-    height: 670px;
-}
-
-.elenco .texto {
-    position: relative;
-    margin-bottom: 0px;
-    z-index: 1;
-}
-
-.carrossel {
-    overflow: hidden;
-    margin: 0px 0px;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
 }
 
 .degrade {
     position: absolute;
-    right: 0;
-    top: 180px;
-    width: 100px;
-    height: 500px;
-    background: linear-gradient(to left, white 0%, transparent 100%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.degrade:not(:last-child) {
     left: 0;
-    background: linear-gradient(to right, white 0%, transparent 100%);
-}
-
-.elencoImg {
-    display: flex;
-    width: 2940px;
-    gap: 40px;
-    padding: 20px 15px;
-    justify-content: center;
-}
-
-.elencoImg img {
-    width: 250px;
-    height: auto;
-    border-radius: 15px;
-    box-shadow: 0px 0px 25px 0px rgb(0, 0, 0, 0.2);
-}
-
-.mini p {
-    text-align: center;
-    font-weight: bold;
-    font-size: 20px;
-    margin: 7px;
-}
-
-.mini p:last-child {
-    font-size: 15px;
-}
-
-.slider {
-    position: absolute;
-    background-color: white;
-    top: 55%;
-    width: 50px;
-    height: 50px;
-    border-radius: 50px;
-    border: none;
-    box-shadow: 0 0px 15px rgba(0, 0, 0, 0.4);
-    right: 50px;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.5s ease;
-}
-
-.slider:not(:last-child) {
-    left: 50px;
-}
-
-.slider:active {
-    transform: scale(0.9);
-}
-
-.seta {
-    position: absolute;
-    top: -15px;
-    margin: 24px 7px;
-    font-size: 25px;
-    color: #10222E;
-}
-
-.cenario {
-    position: relative;
-    background-color: var(--corPrincipal);
-    color: white;
-    padding: 1px 0px;
-    margin: -51px 0px 0px;
-    border-radius: 50px;
-    box-shadow: 0px 0px 25px 0px rgb(0, 0, 0, 0.5);
-    z-index: 1;
-}
-
-.cenario .texto:not(:last-child) {
-    margin-bottom: 0px;
-}
-
-.rowImg {
+    bottom: 0;
     width: 100%;
-    display: flex;
-    justify-content: space-between;
+    height: 45%;
+    background: linear-gradient(to top, #0F0D0E 0%, transparent 100%);
 }
 
-.rowImg .secaoImg:first-child{
-    margin-left: 50px;
+.titulo {
+    position: absolute;
+    left: 5%;
+    top: 22%;
 }
 
-footer {
-    color: #cacaca;
-    font-size: 12px;
-    text-align: center;
-    padding: 15px;
-    user-select: none;
+.tipo {
+    color: #9A0606;
+    font-size: 20px;
+    margin: 0;
+}
+
+.nome {
+    font-size: 75px;
+    font-family: 'Times New Roman', serif;
+    line-height: 1.1;
+    margin: 20px 0 0;
+}
+
+/* ---------- Sinopse ---------- */
+
+.metade {
+    width: 50%;
+    padding-bottom: 60px;
+}
+
+.tituloSessao {
+    font-size: 2rem;
+    margin: 30px 0 0 50px;
+}
+
+.texto {
+    margin: 10px 50px;
+}
+
+/* ---------- Celular e tablet ---------- */
+
+@media screen and (max-width: 900px) {
+    .banner {
+        height: 75vh;
+        min-height: 380px;
+    }
+
+    .banner img {
+        object-position: 55% center;
+    }
+
+    .titulo {
+        top: auto;
+        bottom: 8%;
+        left: 24px;
+        right: 24px;
+    }
+
+    .tipo {
+        font-size: 16px;
+    }
+
+    .nome {
+        font-size: 56px;
+        margin-top: 5px;
+    }
+
+    .metade {
+        width: 100%;
+    }
+
+    .tituloSessao {
+        margin: 20px 24px 0;
+    }
+
+    .texto {
+        margin: 10px 24px;
+    }
 }
